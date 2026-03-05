@@ -4,10 +4,9 @@ import { CheckCircle2, Circle, Loader2, Zap, Calendar, MessageSquare, AlertCircl
 // Utilities
 const cn = (...classes) => classes.filter(Boolean).join(' ')
 const STATUS_MAP = {
-    todo: { label: 'Yapılacak', icon: Circle, color: 'text-slate-500', bar: 'bg-slate-300' },
-    in_progress: { label: 'Kodlanıyor', icon: Loader2, color: 'text-amber-500', bar: 'bg-amber-400' },
-    testing: { label: 'Test Ediliyor', icon: Zap, color: 'text-sky-500', bar: 'bg-sky-400' },
-    done: { label: 'Bitti', icon: CheckCircle2, color: 'text-emerald-500', bar: 'bg-emerald-400' }
+    todo: { label: 'Yapılacaklar', icon: Circle, color: 'text-slate-500', bar: 'bg-slate-300' },
+    in_progress: { label: 'Devam Edenler', icon: Loader2, color: 'text-sky-500', bar: 'bg-sky-400' },
+    done: { label: 'Tamamlananlar', icon: CheckCircle2, color: 'text-emerald-500', bar: 'bg-emerald-400' }
 }
 
 const PRIORITY_MAP = {
@@ -43,7 +42,7 @@ export default function KanbanBoard({ tasks, categories, friends, onTaskMove, on
         setDraggedTaskId(null)
     }
 
-    const columns = ['todo', 'in_progress', 'testing', 'done']
+    const columns = ['todo', 'in_progress', 'done']
 
     return (
         <div className="flex-1 flex gap-4 overflow-x-auto pb-4 pt-2">

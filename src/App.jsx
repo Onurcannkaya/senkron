@@ -57,9 +57,9 @@ const PRIORITY_MAP = {
 }
 
 const STATUS_MAP = {
-  todo: { label: 'Yapılacak', icon: Circle, color: 'text-slate-500' },
-  in_progress: { label: 'Devam Ediyor', icon: Loader2, color: 'text-sky-500' },
-  done: { label: 'Tamamlandı', icon: CheckCircle2, color: 'text-emerald-500' },
+  todo: { label: 'Yapılacaklar', icon: Circle, color: 'text-slate-500' },
+  in_progress: { label: 'Devam Edenler', icon: Loader2, color: 'text-sky-500' },
+  done: { label: 'Tamamlananlar', icon: CheckCircle2, color: 'text-emerald-500' },
   cancelled: { label: 'İptal', icon: XCircle, color: 'text-red-500' },
 }
 
@@ -257,7 +257,10 @@ function AuthPage({ onAuth }) {
           </form>
         </div>
 
-        <p className="text-center text-xs text-slate-500 mt-6">© 2026 Senkron. Tüm hakları saklıdır.</p>
+        <p className="text-center text-xs text-slate-500 mt-6">
+          © 2026 Senkron. Tüm hakları saklıdır. <br />
+          <span className="font-medium text-slate-400 mt-1 inline-block">Geliştirici: Onurcan KAYA</span>
+        </p>
       </div>
     </div>
   )
@@ -1585,12 +1588,20 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-100 flex" style={{ fontFamily: "'Inter', 'Segoe UI', system-ui, sans-serif" }}>
+    <div className="h-screen w-full overflow-hidden bg-slate-100 flex relative" style={{ fontFamily: "'Inter', 'Segoe UI', system-ui, sans-serif" }}>
+      {/* ── Mobile Overlay ── */}
+      {sidebarOpen && (
+        <div
+          className="fixed inset-0 bg-slate-900/40 z-20 md:hidden backdrop-blur-sm"
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
+
       {/* ── Sidebar ── */}
       <aside className={cn(
-        'flex flex-col shrink-0 bg-white border-r border-slate-200/80 transition-all duration-300 z-30 shadow-sm',
-        sidebarOpen ? 'w-60' : 'w-16',
-        'fixed inset-y-0 left-0 md:relative'
+        'flex flex-col shrink-0 bg-white border-r border-slate-200/80 transition-all duration-300 z-30 shadow-xl md:shadow-sm md:relative',
+        sidebarOpen ? 'w-64 translate-x-0' : '-translate-x-full md:translate-x-0 md:w-16',
+        'fixed inset-y-0 left-0 h-full'
       )}>
         {/* Logo */}
         <div className="flex items-center gap-2.5 px-4 py-5 border-b border-slate-200/60">
@@ -1655,7 +1666,7 @@ export default function App() {
       </aside>
 
       {/* ── Main ── */}
-      <main className={cn('flex-1 flex flex-col min-w-0 transition-all', sidebarOpen ? 'ml-56 md:ml-0' : 'ml-14 md:ml-0')}>
+      <main className="flex-1 flex flex-col min-w-0 h-full overflow-hidden transition-all bg-slate-100">
         {/* Header */}
         <header className="flex items-center gap-3 px-6 py-4 border-b border-slate-200/60 bg-white/80 backdrop-blur-md sticky top-0 z-20">
           <button onClick={() => setSidebarOpen(!sidebarOpen)}
@@ -1868,7 +1879,7 @@ export default function App() {
 
           {/* ── Calendar Page ── */}
           {activePage === 'calendar' && (
-            <div className="h-full overflow-auto">
+            <div className="h-full overflow-y-auto overflow-x-hidden">
               {currentView === 'month' ? (
                 <CalendarGrid
                   currentDate={currentDateObj}

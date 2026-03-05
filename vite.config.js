@@ -100,19 +100,19 @@ export default defineConfig({
         categories: ['productivity', 'social'],
         icons: [
           {
-            src: 'icons/icon-192x192.png',
+            src: 'icon-192x192.png',
             sizes: '192x192',
             type: 'image/png',
             purpose: 'any',
           },
           {
-            src: 'icons/icon-512x512.png',
+            src: 'icon-512x512.png',
             sizes: '512x512',
             type: 'image/png',
             purpose: 'any',
           },
           {
-            src: 'icons/icon-512x512.png',
+            src: 'icon-512x512.png',
             sizes: '512x512',
             type: 'image/png',
             purpose: 'maskable',
@@ -124,14 +124,14 @@ export default defineConfig({
             short_name: 'Etkinlik',
             description: 'Hızlıca yeni etkinlik ekle',
             url: '/?action=new-event',
-            icons: [{ src: 'icons/icon-192x192.png', sizes: '192x192' }],
+            icons: [{ src: 'icon-192x192.png', sizes: '192x192' }],
           },
           {
             name: 'Görevlerim',
             short_name: 'Görevler',
             description: 'Görev listene git',
             url: '/tasks',
-            icons: [{ src: 'icons/icon-192x192.png', sizes: '192x192' }],
+            icons: [{ src: 'icon-192x192.png', sizes: '192x192' }],
           },
         ],
         screenshots: [
