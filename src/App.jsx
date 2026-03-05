@@ -362,6 +362,8 @@ function EventModal({ open, onClose, initialDate, editEvent, categories, friends
         const { data, error } = await eventHelpers.createEvent(payload)
         if (error) throw error
         eventId = data.id
+        const newEvent = { ...payload, id: data.id, event_attendees: [] }
+        useAppStore.getState().addEvent(newEvent) // Instant state update
         toast.success('Etkinlik oluşturuldu')
         confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } }) // Zafer Efekti
       }
@@ -598,8 +600,10 @@ function TaskModal({ open, onClose, editTask, categories, friends, userId }) {
         if (error) throw error
         toast.success('Görev güncellendi')
       } else {
-        const { error } = await taskHelpers.createTask(payload)
+        const { data, error } = await taskHelpers.createTask(payload)
         if (error) throw error
+        const newTask = { ...payload, id: data.id, subtasks: [] }
+        useAppStore.getState().addTask(newTask) // Instant state update
         toast.success('Görev oluşturuldu')
         if (form.assigned_to) {
           await notificationHelpers.createNotification({
@@ -1225,6 +1229,7 @@ export default function App() {
   const [searchOpen, setSearchOpen] = useState(false)
   const [quickAddOpen, setQuickAddOpen] = useState(false)
   const [quickAddText, setQuickAddText] = useState('')
+  const [fabOpen, setFabOpen] = useState(false)
   const realtimeRefs = useRef([])
 
   const currentDateObj = typeof currentDate === 'string' ? parseISO(currentDate) : currentDate
@@ -1588,7 +1593,7 @@ export default function App() {
   }
 
   return (
-    <div className="h-screen w-full overflow-hidden bg-slate-100 flex relative" style={{ fontFamily: "'Inter', 'Segoe UI', system-ui, sans-serif" }}>
+    <div className="h-screen w-full overflow-x-hidden bg-slate-100 flex relative" style={{ fontFamily: "'Inter', 'Segoe UI', system-ui, sans-serif" }}>
       {/* ── Mobile Overlay ── */}
       {sidebarOpen && (
         <div
@@ -1666,7 +1671,7 @@ export default function App() {
       </aside>
 
       {/* ── Main ── */}
-      <main className="flex-1 flex flex-col min-w-0 h-full overflow-hidden transition-all bg-slate-100">
+      <main className="flex-1 flex flex-col min-w-0 h-full overflow-x-hidden overflow-y-auto transition-all bg-slate-100 relative">
         {/* Header */}
         <header className="flex items-center gap-3 px-6 py-4 border-b border-slate-200/60 bg-white/80 backdrop-blur-md sticky top-0 z-20">
           <button onClick={() => setSidebarOpen(!sidebarOpen)}
@@ -1909,6 +1914,7 @@ export default function App() {
                 friends={friends}
                 onTaskMove={handleTaskStatusUpdate}
                 onEdit={(t) => openTaskModal(t)}
+                onAddNew={(status) => openTaskModal({ status })}
               />
             </div>
           )}
@@ -2017,15 +2023,20 @@ export default function App() {
       {/* ── Floating Action Button (FAB) ── */}
       <div className="fixed bottom-8 right-8 z-40 group flex flex-col-reverse items-end gap-3">
         {/* Main FAB */}
-        <button className="w-14 h-14 bg-sky-500 hover:bg-sky-600 rounded-full flex justify-center items-center shadow-lg shadow-sky-500/30 text-white transition-transform duration-300 hover:scale-110">
-          <Plus size={28} className="group-hover:rotate-45 transition-transform duration-300" />
+        <button
+          onClick={() => setFabOpen(!fabOpen)}
+          className="w-14 h-14 bg-sky-500 hover:bg-sky-600 rounded-full flex justify-center items-center shadow-lg shadow-sky-500/30 text-white transition-transform duration-300 hover:scale-110 active:scale-95">
+          <Plus size={28} className={cn("transition-transform duration-300", (fabOpen) ? "rotate-45" : "group-hover:rotate-45")} />
         </button>
         {/* Hidden menu items */}
-        <div className="flex-col items-end gap-3 hidden group-hover:flex animate-in zoom-in-95 slide-in-from-bottom-5 duration-200 mb-2">
-          <button onClick={() => openEventModal()} className="flex items-center gap-2.5 px-4 py-2.5 bg-white text-slate-700 font-semibold text-sm rounded-full shadow-lg border border-slate-100 hover:bg-slate-50 hover:text-sky-600 transition-colors">
+        <div className={cn(
+          "flex-col items-end gap-3 animate-in zoom-in-95 slide-in-from-bottom-5 duration-200 mb-2",
+          fabOpen ? "flex" : "hidden group-hover:flex"
+        )}>
+          <button onClick={() => { openEventModal(); setFabOpen(false); }} className="flex items-center gap-2.5 px-4 py-2.5 bg-white text-slate-700 font-semibold text-sm rounded-full shadow-lg border border-slate-100 hover:bg-slate-50 hover:text-sky-600 transition-colors">
             <Calendar size={18} className="text-sky-500" /> Etkinlik
           </button>
-          <button onClick={() => openTaskModal()} className="flex items-center gap-2.5 px-4 py-2.5 bg-white text-slate-700 font-semibold text-sm rounded-full shadow-lg border border-slate-100 hover:bg-slate-50 hover:text-emerald-600 transition-colors">
+          <button onClick={() => { openTaskModal(); setFabOpen(false); }} className="flex items-center gap-2.5 px-4 py-2.5 bg-white text-slate-700 font-semibold text-sm rounded-full shadow-lg border border-slate-100 hover:bg-slate-50 hover:text-emerald-600 transition-colors">
             <CheckSquare size={18} className="text-emerald-500" /> Görev
           </button>
         </div>

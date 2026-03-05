@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { CheckCircle2, Circle, Loader2, Zap, Calendar, MessageSquare, AlertCircle } from 'lucide-react'
+import { CheckCircle2, Circle, Loader2, Zap, Calendar, MessageSquare, AlertCircle, Plus } from 'lucide-react'
 
 // Utilities
 const cn = (...classes) => classes.filter(Boolean).join(' ')
@@ -16,7 +16,7 @@ const PRIORITY_MAP = {
     urgent: { label: 'Acil', color: 'text-rose-600', bg: 'bg-rose-100' },
 }
 
-export default function KanbanBoard({ tasks, categories, friends, onTaskMove, onEdit }) {
+export default function KanbanBoard({ tasks, categories, friends, onTaskMove, onEdit, onAddNew }) {
     const [draggedTaskId, setDraggedTaskId] = useState(null)
 
     const handleDragStart = (e, taskId) => {
@@ -64,9 +64,18 @@ export default function KanbanBoard({ tasks, categories, friends, onTaskMove, on
                                 <Icon size={16} className={config.color} />
                                 <h3 className="text-sm font-bold text-slate-800">{config.label}</h3>
                             </div>
-                            <span className="text-xs font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">
-                                {columnTasks.length}
-                            </span>
+                            <div className="flex items-center gap-2">
+                                <span className="text-xs font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">
+                                    {columnTasks.length}
+                                </span>
+                                <button
+                                    onClick={() => onAddNew(statusId)}
+                                    className="p-1 rounded-md hover:bg-slate-100 text-slate-400 hover:text-sky-600 transition-colors"
+                                    title="Yeni Görev Ekle"
+                                >
+                                    <Plus size={16} />
+                                </button>
+                            </div>
                         </div>
 
                         {/* Column Body */}
